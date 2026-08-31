@@ -1,0 +1,2595 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+
+<title>CORTIS — Ultimate Trivia</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+body{
+
+  min-height:100vh;
+
+  color:#f4fff6;
+
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      #55b879 0%,
+      transparent 35%
+    ),
+
+    radial-gradient(
+      circle at 0% 100%,
+      #174b35 0%,
+      transparent 40%
+    ),
+
+    linear-gradient(
+      145deg,
+      #06150e,
+      #0b2418 48%,
+      #03100a
+    );
+
+  overflow-x:hidden;
+}
+
+
+/* =====================================================
+   GAME CONTAINER
+===================================================== */
+
+.game{
+
+  width:min(850px,94vw);
+
+  margin:auto;
+
+  padding:
+    28px
+    0
+    45px;
+
+  text-align:center;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.logo{
+
+  margin:0;
+
+  font-size:
+    clamp(
+      42px,
+      12vw,
+      82px
+    );
+
+  line-height:.95;
+
+  font-weight:1000;
+
+  letter-spacing:-4px;
+
+  color:transparent;
+
+  background:
+    linear-gradient(
+      90deg,
+      #69ff9c,
+      #ffffff,
+      #8bffb5
+    );
+
+  background-clip:text;
+
+  -webkit-background-clip:text;
+
+  text-shadow:
+    0 0 35px #55ff9333;
+}
+
+.subtitle{
+
+  margin:
+    12px
+    0
+    28px;
+
+  font-size:12px;
+
+  font-weight:1000;
+
+  letter-spacing:5px;
+
+  opacity:.65;
+}
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+.musicButton{
+
+  position:fixed;
+
+  right:16px;
+  top:16px;
+
+  z-index:50;
+
+  border:1px solid #ffffff30;
+
+  background:#10291dcc;
+
+  color:white;
+
+  border-radius:999px;
+
+  padding:
+    10px
+    15px;
+
+  font-size:13px;
+
+  font-weight:900;
+
+  cursor:pointer;
+
+  backdrop-filter:blur(12px);
+
+  box-shadow:
+    0 8px 25px #0007;
+}
+
+.musicButton:active{
+  transform:scale(.95);
+}
+
+
+/* =====================================================
+   QUIZ CARD
+===================================================== */
+
+.quizCard{
+
+  position:relative;
+
+  padding:
+    22px;
+
+  border-radius:28px;
+
+  border:1px solid #ffffff25;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff12,
+      #ffffff06
+    );
+
+  box-shadow:
+    0 25px 70px #0009,
+    inset 0 0 50px #ffffff04;
+
+  backdrop-filter:blur(14px);
+}
+
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.topBar{
+
+  display:flex;
+
+  justify-content:
+    space-between;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-bottom:18px;
+}
+
+.progressText{
+
+  font-size:12px;
+
+  font-weight:1000;
+
+  letter-spacing:2px;
+
+  opacity:.7;
+}
+
+.scoreBox{
+
+  padding:
+    8px
+    13px;
+
+  border-radius:999px;
+
+  background:#ffffff0d;
+
+  border:1px solid #ffffff20;
+
+  font-size:13px;
+
+  font-weight:1000;
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.progress{
+
+  width:100%;
+
+  height:7px;
+
+  background:#ffffff10;
+
+  border-radius:999px;
+
+  overflow:hidden;
+
+  margin-bottom:24px;
+}
+
+.progressBar{
+
+  width:0%;
+
+  height:100%;
+
+  border-radius:999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #35d878,
+      #9affbd
+    );
+
+  transition:
+    width .3s ease;
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+.timer{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  min-width:90px;
+
+  padding:
+    8px
+    14px;
+
+  margin-bottom:18px;
+
+  border-radius:999px;
+
+  background:#ffffff0d;
+
+  border:1px solid #ffffff18;
+
+  font-size:13px;
+
+  font-weight:1000;
+}
+
+.timer.warning{
+
+  color:#ff8e8e;
+
+  border-color:#ff696944;
+
+  animation:pulse .6s infinite alternate;
+}
+
+@keyframes pulse{
+
+  from{
+    transform:scale(1);
+  }
+
+  to{
+    transform:scale(1.04);
+  }
+
+}
+
+
+/* =====================================================
+   QUESTION
+===================================================== */
+
+.question{
+
+  margin:
+    0
+    auto
+    25px;
+
+  max-width:700px;
+
+  font-size:
+    clamp(
+      23px,
+      5vw,
+      34px
+    );
+
+  line-height:1.2;
+
+  font-weight:1000;
+}
+
+
+/* =====================================================
+   ANSWERS
+===================================================== */
+
+.answers{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:12px;
+
+  max-width:700px;
+
+  margin:auto;
+}
+
+.answer{
+
+  min-height:70px;
+
+  border:1px solid #ffffff1c;
+
+  border-radius:17px;
+
+  padding:
+    12px
+    16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff12,
+      #ffffff07
+    );
+
+  color:#fff;
+
+  font-size:16px;
+
+  font-weight:850;
+
+  cursor:pointer;
+
+  transition:
+    transform .12s,
+    background .2s,
+    border .2s;
+}
+
+.answer:hover{
+
+  transform:
+    translateY(-2px);
+
+  background:#ffffff19;
+
+  border-color:#76ff9d55;
+}
+
+.answer:active{
+
+  transform:
+    scale(.97);
+}
+
+.answer.correct{
+
+  background:#1c9f55;
+
+  border-color:#73ffac;
+
+  box-shadow:
+    0 0 25px #32df7938;
+}
+
+.answer.wrong{
+
+  background:#a72d3b;
+
+  border-color:#ff7b87;
+}
+
+.answer.disabled{
+
+  cursor:default;
+
+  pointer-events:none;
+}
+
+
+/* =====================================================
+   FEEDBACK
+===================================================== */
+
+.feedback{
+
+  min-height:28px;
+
+  margin:
+    18px
+    0
+    0;
+
+  font-size:15px;
+
+  font-weight:1000;
+}
+
+.feedback.correctText{
+  color:#76ffad;
+}
+
+.feedback.wrongText{
+  color:#ff8c98;
+}
+
+
+/* =====================================================
+   NEXT BUTTON
+===================================================== */
+
+.nextButton{
+
+  display:none;
+
+  width:100%;
+
+  max-width:400px;
+
+  margin:
+    20px
+    auto
+    0;
+
+  min-height:58px;
+
+  border:0;
+
+  border-radius:17px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #159b50,
+      #43dc78
+    );
+
+  color:white;
+
+  font-size:17px;
+
+  font-weight:1000;
+
+  cursor:pointer;
+
+  box-shadow:
+    0 10px 30px #159b5044;
+}
+
+.nextButton:active{
+
+  transform:scale(.97);
+}
+
+
+/* =====================================================
+   START SCREEN
+===================================================== */
+
+.startScreen{
+
+  padding:
+    20px
+    5px
+    10px;
+}
+
+.startIcon{
+
+  font-size:70px;
+
+  margin-bottom:5px;
+}
+
+.startTitle{
+
+  margin:0 0 12px;
+
+  font-size:
+    clamp(
+      28px,
+      7vw,
+      44px
+    );
+
+  font-weight:1000;
+}
+
+.startText{
+
+  max-width:580px;
+
+  margin:
+    0
+    auto
+    25px;
+
+  line-height:1.6;
+
+  opacity:.7;
+
+  font-size:14px;
+}
+
+.startButton{
+
+  width:100%;
+
+  max-width:420px;
+
+  min-height:62px;
+
+  border:0;
+
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #159b50,
+      #53e783
+    );
+
+  color:white;
+
+  font-size:19px;
+
+  font-weight:1000;
+
+  cursor:pointer;
+
+  box-shadow:
+    0 12px 35px #159b5044;
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+.resultScreen{
+
+  display:none;
+
+  padding:
+    15px
+    5px
+    10px;
+}
+
+.resultEmoji{
+
+  font-size:80px;
+
+  margin-bottom:5px;
+}
+
+.resultTitle{
+
+  margin:0;
+
+  font-size:
+    clamp(
+      30px,
+      8vw,
+      48px
+    );
+
+  font-weight:1000;
+}
+
+.resultScore{
+
+  margin:
+    14px
+    0;
+
+  font-size:50px;
+
+  font-weight:1000;
+
+  color:#76ffab;
+}
+
+.resultMessage{
+
+  margin:
+    0
+    auto
+    25px;
+
+  max-width:550px;
+
+  line-height:1.6;
+
+  opacity:.75;
+}
+
+.playAgain{
+
+  width:100%;
+
+  max-width:420px;
+
+  min-height:60px;
+
+  border:0;
+
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #159b50,
+      #53e783
+    );
+
+  color:white;
+
+  font-size:18px;
+
+  font-weight:1000;
+
+  cursor:pointer;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer{
+
+  margin-top:20px;
+
+  font-size:11px;
+
+  line-height:1.6;
+
+  opacity:.45;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+  .game{
+
+    width:94vw;
+
+    padding-top:25px;
+  }
+
+  .quizCard{
+
+    padding:15px;
+
+    border-radius:22px;
+  }
+
+  .answers{
+
+    grid-template-columns:
+      1fr;
+  }
+
+  .answer{
+
+    min-height:61px;
+
+    font-size:15px;
+  }
+
+  .question{
+
+    font-size:24px;
+  }
+
+  .musicButton{
+
+    top:10px;
+    right:10px;
+
+    padding:
+      8px
+      11px;
+
+    font-size:11px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     MUSIC BUTTON
+===================================================== -->
+
+<button
+  id="musicButton"
+  class="musicButton"
+>
+🎵 Music: OFF
+</button>
+
+
+<div class="game">
+
+
+  <!-- HEADER -->
+
+  <h1 class="logo">
+    CORTIS
+  </h1>
+
+  <div class="subtitle">
+    THE ULTIMATE TRIVIA QUIZ
+  </div>
+
+
+  <div class="quizCard">
+
+
+    <!-- =================================================
+         START SCREEN
+    ================================================== -->
+
+    <div
+      id="startScreen"
+      class="startScreen"
+    >
+
+      <div class="startIcon">
+        🌿
+      </div>
+
+      <h2 class="startTitle">
+        Ready, COER?
+      </h2>
+
+      <p class="startText">
+
+        Test how well you know
+        Martin, James, Juhoon,
+        Seonghyeon and Keonho.
+
+        <br><br>
+
+        You will get
+        <strong>10 random questions</strong>
+        every game.
+
+        The questions and answer
+        choices are shuffled each time.
+
+      </p>
+
+      <button
+        id="startButton"
+        class="startButton"
+      >
+        🌱 START QUIZ
+      </button>
+
+    </div>
+
+
+    <!-- =================================================
+         QUIZ SCREEN
+    ================================================== -->
+
+    <div
+      id="quizScreen"
+      style="display:none;"
+    >
+
+
+      <div class="topBar">
+
+        <div
+          id="progressText"
+          class="progressText"
+        >
+          QUESTION 1 / 10
+        </div>
+
+        <div
+          id="scoreBox"
+          class="scoreBox"
+        >
+          ⭐ 0
+        </div>
+
+      </div>
+
+
+      <div class="progress">
+
+        <div
+          id="progressBar"
+          class="progressBar"
+        ></div>
+
+      </div>
+
+
+      <div
+        id="timer"
+        class="timer"
+      >
+        ⏱️ 15
+      </div>
+
+
+      <h2
+        id="question"
+        class="question"
+      >
+        Question
+      </h2>
+
+
+      <div
+        id="answers"
+        class="answers"
+      ></div>
+
+
+      <div
+        id="feedback"
+        class="feedback"
+      ></div>
+
+
+      <button
+        id="nextButton"
+        class="nextButton"
+      >
+        NEXT QUESTION →
+      </button>
+
+
+    </div>
+
+
+    <!-- =================================================
+         RESULT SCREEN
+    ================================================== -->
+
+    <div
+      id="resultScreen"
+      class="resultScreen"
+    >
+
+      <div
+        id="resultEmoji"
+        class="resultEmoji"
+      >
+        🏆
+      </div>
+
+      <h2
+        id="resultTitle"
+        class="resultTitle"
+      >
+        Quiz Complete!
+      </h2>
+
+      <div
+        id="resultScore"
+        class="resultScore"
+      >
+        0 / 10
+      </div>
+
+      <p
+        id="resultMessage"
+        class="resultMessage"
+      ></p>
+
+      <button
+        id="playAgain"
+        class="playAgain"
+      >
+        🔄 PLAY AGAIN
+      </button>
+
+    </div>
+
+
+  </div>
+
+
+  <div class="footer">
+
+    CORTIS trivia is a fan-made quiz.
+
+    <br>
+
+    Information based on
+    KProfiles' CORTIS member profiles.
+
+    <br>
+
+    Not affiliated with CORTIS,
+    BIGHIT MUSIC or HYBE.
+
+  </div>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   BACKGROUND MUSIC
+===================================================== */
+
+/*
+   Put your music file in the same
+   GitHub folder as this HTML file.
+
+   Example:
+
+   cortis-trivia.html
+   cortis.mp3
+
+*/
+
+const bgMusic =
+  new Audio("cortis.mp3");
+
+bgMusic.loop = true;
+
+bgMusic.volume = 0.30;
+
+
+const musicButton =
+  document.getElementById(
+    "musicButton"
+  );
+
+let musicPlaying=false;
+
+
+function toggleMusic(){
+
+  if(musicPlaying){
+
+    bgMusic.pause();
+
+    musicPlaying=false;
+
+    musicButton.textContent=
+      "🎵 Music: OFF";
+
+  }else{
+
+    bgMusic.play()
+      .then(()=>{
+
+        musicPlaying=true;
+
+        musicButton.textContent=
+          "🎵 Music: ON";
+
+      })
+      .catch(()=>{
+
+        alert(
+          "Tap the button again to start the music."
+        );
+
+      });
+
+  }
+
+}
+
+
+musicButton.onclick=
+  toggleMusic;
+
+
+/* =====================================================
+   QUESTION DATABASE
+===================================================== */
+
+/*
+   The questions below are based on
+   the CORTIS profile information.
+
+   Each question has:
+
+   question
+   answer
+   choices
+
+*/
+
+
+const questionBank = [
+
+  {
+    question:
+      "Who is the leader of CORTIS?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "When is Martin's birthday?",
+
+    answer:
+      "March 20, 2008",
+
+    choices:[
+      "March 20, 2008",
+      "October 14, 2005",
+      "January 3, 2008",
+      "February 14, 2009"
+    ]
+  },
+
+
+  {
+    question:
+      "Which CORTIS member is Korean-Canadian?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Juhoon",
+      "Seonghyeon"
+    ]
+  },
+
+
+  {
+    question:
+      "What is Martin's representative emoji?",
+
+    answer:
+      "🐕",
+
+    choices:[
+      "🐕",
+      "🦅",
+      "🐢",
+      "🦊"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member was born in Hong Kong?",
+
+    answer:
+      "James",
+
+    choices:[
+      "James",
+      "Martin",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "What languages does James speak?",
+
+    answer:
+      "Thai, Chinese, Korean, English and Japanese",
+
+    choices:[
+      "Thai, Chinese, Korean, English and Japanese",
+      "Korean and English only",
+      "Chinese and Japanese only",
+      "Thai and Korean only"
+    ]
+  },
+
+
+  {
+    question:
+      "What is James' representative emoji?",
+
+    answer:
+      "🦅",
+
+    choices:[
+      "🦅",
+      "🐕",
+      "🐢",
+      "🐶"
+    ]
+  },
+
+
+  {
+    question:
+      "What is James' favorite color?",
+
+    answer:
+      "Pink",
+
+    choices:[
+      "Pink",
+      "Green",
+      "Blue",
+      "Orange"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member's favorite food is ramen?",
+
+    answer:
+      "Juhoon",
+
+    choices:[
+      "Juhoon",
+      "Martin",
+      "James",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "What is Juhoon's MBTI type?",
+
+    answer:
+      "ISFP",
+
+    choices:[
+      "ISFP",
+      "INFP",
+      "INTP",
+      "ENFP"
+    ]
+  },
+
+
+  {
+    question:
+      "What sport did Juhoon play in a youth team?",
+
+    answer:
+      "Basketball",
+
+    choices:[
+      "Basketball",
+      "Swimming",
+      "Soccer",
+      "Baseball"
+    ]
+  },
+
+
+  {
+    question:
+      "Which CORTIS member was a child model when younger?",
+
+    answer:
+      "Juhoon",
+
+    choices:[
+      "Juhoon",
+      "James",
+      "Seonghyeon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member's representative emoji is a turtle?",
+
+    answer:
+      "Juhoon",
+
+    choices:[
+      "Juhoon",
+      "Martin",
+      "James",
+      "Seonghyeon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which CORTIS member was born in Daejeon?",
+
+    answer:
+      "Seonghyeon",
+
+    choices:[
+      "Seonghyeon",
+      "Juhoon",
+      "Keonho",
+      "Martin"
+    ]
+  },
+
+
+  {
+    question:
+      "What is Seonghyeon's MBTI type?",
+
+    answer:
+      "INTP",
+
+    choices:[
+      "INTP",
+      "ISFP",
+      "INFP",
+      "ISTJ"
+    ]
+  },
+
+
+  {
+    question:
+      "What is Seonghyeon's representative emoji?",
+
+    answer:
+      "🦊",
+
+    choices:[
+      "🦊",
+      "🐕",
+      "🐢",
+      "🦅"
+    ]
+  },
+
+
+  {
+    question:
+      "What flavor does Seonghyeon dislike?",
+
+    answer:
+      "Mint chocolate",
+
+    choices:[
+      "Mint chocolate",
+      "Strawberry",
+      "Vanilla",
+      "Chocolate"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member has around a hundred tracks made during his trainee years?",
+
+    answer:
+      "Seonghyeon",
+
+    choices:[
+      "Seonghyeon",
+      "Martin",
+      "James",
+      "Juhoon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which CORTIS member is the maknae?",
+
+    answer:
+      "Keonho",
+
+    choices:[
+      "Keonho",
+      "Juhoon",
+      "Seonghyeon",
+      "James"
+    ]
+  },
+
+
+  {
+    question:
+      "When is Keonho's birthday?",
+
+    answer:
+      "February 14, 2009",
+
+    choices:[
+      "February 14, 2009",
+      "January 13, 2009",
+      "January 3, 2008",
+      "October 14, 2005"
+    ]
+  },
+
+
+  {
+    question:
+      "What is Keonho's representative emoji?",
+
+    answer:
+      "🐶",
+
+    choices:[
+      "🐶",
+      "🦊",
+      "🐕",
+      "🐢"
+    ]
+  },
+
+
+  {
+    question:
+      "What is the name of Keonho's Chihuahua?",
+
+    answer:
+      "Cookie",
+
+    choices:[
+      "Cookie",
+      "Coco",
+      "Choco",
+      "Koko"
+    ]
+  },
+
+
+  {
+    question:
+      "What sport did Keonho rank highly in?",
+
+    answer:
+      "Swimming",
+
+    choices:[
+      "Swimming",
+      "Basketball",
+      "Skateboarding",
+      "Cycling"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member prefers winter because he loves the holidays?",
+
+    answer:
+      "Keonho",
+
+    choices:[
+      "Keonho",
+      "Juhoon",
+      "James",
+      "Martin"
+    ]
+  },
+
+
+  {
+    question:
+      "What is CORTIS short for?",
+
+    answer:
+      "COLOR OUTSIDE THE LINES",
+
+    choices:[
+      "COLOR OUTSIDE THE LINES",
+      "CREATIVE ONLY THROUGH IDOLS",
+      "COLOR OF THE RISING STARS",
+      "CREATE OUR TEAM IN STYLE"
+    ]
+  },
+
+
+  {
+    question:
+      "How many members are in CORTIS?",
+
+    answer:
+      "5",
+
+    choices:[
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
+  },
+
+
+  {
+    question:
+      "What is CORTIS' fandom name?",
+
+    answer:
+      "COER",
+
+    choices:[
+      "COER",
+      "CORTY",
+      "CORE",
+      "CORY"
+    ]
+  },
+
+
+  {
+    question:
+      "When did CORTIS debut?",
+
+    answer:
+      "August 18, 2025",
+
+    choices:[
+      "August 18, 2025",
+      "August 18, 2024",
+      "September 18, 2025",
+      "October 18, 2025"
+    ]
+  },
+
+
+  {
+    question:
+      "What was CORTIS' debut single?",
+
+    answer:
+      "What You Want",
+
+    choices:[
+      "What You Want",
+      "GO!",
+      "JoyRide",
+      "Lullaby"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member helped with all five songs on COLOR OUTSIDE THE LINES?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member also helped with all five songs on COLOR OUTSIDE THE LINES?",
+
+    answer:
+      "Seonghyeon",
+
+    choices:[
+      "Seonghyeon",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member participated in the choreography for GO!?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which CORTIS member was part of the children's choir at the 2018 PyeongChang Winter Olympics?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Juhoon",
+      "Seonghyeon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member joined BIGHIT Music in 2019–2020?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member is a former member of trainee group Trainee A?",
+
+    answer:
+      "James",
+
+    choices:[
+      "James",
+      "Martin",
+      "Juhoon",
+      "Seonghyeon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member chose Juhoon to take to a remote island?",
+
+    answer:
+      "James",
+
+    choices:[
+      "James",
+      "Martin",
+      "Seonghyeon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member likes wired earphones over wireless ones?",
+
+    answer:
+      "Juhoon",
+
+    choices:[
+      "Juhoon",
+      "James",
+      "Martin",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member's favorite movie is Titanic?",
+
+    answer:
+      "Juhoon",
+
+    choices:[
+      "Juhoon",
+      "James",
+      "Seonghyeon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member enjoys watching movies and dramas?",
+
+    answer:
+      "Seonghyeon",
+
+    choices:[
+      "Seonghyeon",
+      "Martin",
+      "James",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member enjoys skateboarding and cycling?",
+
+    answer:
+      "Seonghyeon",
+
+    choices:[
+      "Seonghyeon",
+      "Juhoon",
+      "Keonho",
+      "Martin"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member likes eating acai bowls?",
+
+    answer:
+      "Seonghyeon",
+
+    choices:[
+      "Seonghyeon",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member's favorite ice cream flavor is salted caramel?",
+
+    answer:
+      "Keonho",
+
+    choices:[
+      "Keonho",
+      "James",
+      "Martin",
+      "Juhoon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member still likes French fries?",
+
+    answer:
+      "Keonho",
+
+    choices:[
+      "Keonho",
+      "Juhoon",
+      "James",
+      "Seonghyeon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member helped with GO!, What You Want, FaSHioN and JoyRide?",
+
+    answer:
+      "Juhoon",
+
+    choices:[
+      "Juhoon",
+      "James",
+      "Martin",
+      "Seonghyeon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member helped with GO!, JoyRide and Lullaby?",
+
+    answer:
+      "James",
+
+    choices:[
+      "James",
+      "Juhoon",
+      "Martin",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member has the representative color green?",
+
+    answer:
+      "James",
+
+    choices:[
+      "James",
+      "Seonghyeon",
+      "Martin",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member has the representative color black?",
+
+    answer:
+      "Seonghyeon",
+
+    choices:[
+      "Seonghyeon",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member has the representative color yellow?",
+
+    answer:
+      "Keonho",
+
+    choices:[
+      "Keonho",
+      "Martin",
+      "James",
+      "Juhoon"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member has the representative color blue?",
+
+    answer:
+      "Juhoon",
+
+    choices:[
+      "Juhoon",
+      "Martin",
+      "James",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member has the representative color red?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Seonghyeon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member is 193.4 cm tall according to the profile?",
+
+    answer:
+      "Martin",
+
+    choices:[
+      "Martin",
+      "James",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member's representative emoji is an eagle?",
+
+    answer:
+      "James",
+
+    choices:[
+      "James",
+      "Martin",
+      "Juhoon",
+      "Keonho"
+    ]
+  },
+
+
+  {
+    question:
+      "Which member's representative emoji is a puppy?",
+
+    answer:
+      "Keonho",
+
+    choices:[
+      "Keonho",
+      "Martin",
+      "James",
+      "Seonghyeon"
+    ]
+  }
+
+
+];
+
+
+/* =====================================================
+   GAME VARIABLES
+===================================================== */
+
+const QUESTIONS_PER_GAME=10;
+
+const QUESTION_TIME=15;
+
+let gameQuestions=[];
+
+let currentQuestion=0;
+
+let score=0;
+
+let timeLeft=QUESTION_TIME;
+
+let timerInterval=null;
+
+let answered=false;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const startScreen=
+  document.getElementById(
+    "startScreen"
+  );
+
+const quizScreen=
+  document.getElementById(
+    "quizScreen"
+  );
+
+const resultScreen=
+  document.getElementById(
+    "resultScreen"
+  );
+
+const startButton=
+  document.getElementById(
+    "startButton"
+  );
+
+const playAgain=
+  document.getElementById(
+    "playAgain"
+  );
+
+const questionElement=
+  document.getElementById(
+    "question"
+  );
+
+const answersElement=
+  document.getElementById(
+    "answers"
+  );
+
+const feedback=
+  document.getElementById(
+    "feedback"
+  );
+
+const nextButton=
+  document.getElementById(
+    "nextButton"
+  );
+
+const progressText=
+  document.getElementById(
+    "progressText"
+  );
+
+const progressBar=
+  document.getElementById(
+    "progressBar"
+  );
+
+const scoreBox=
+  document.getElementById(
+    "scoreBox"
+  );
+
+const timerElement=
+  document.getElementById(
+    "timer"
+  );
+
+const resultScore=
+  document.getElementById(
+    "resultScore"
+  );
+
+const resultMessage=
+  document.getElementById(
+    "resultMessage"
+  );
+
+const resultEmoji=
+  document.getElementById(
+    "resultEmoji"
+  );
+
+const resultTitle=
+  document.getElementById(
+    "resultTitle"
+  );
+
+
+/* =====================================================
+   SHUFFLE
+===================================================== */
+
+function shuffle(array){
+
+  const copy=
+    [...array];
+
+  for(
+    let i=copy.length-1;
+    i>0;
+    i--
+  ){
+
+    const j=
+      Math.floor(
+        Math.random()*(i+1)
+      );
+
+    [
+      copy[i],
+      copy[j]
+    ]=[
+      copy[j],
+      copy[i]
+    ];
+
+  }
+
+  return copy;
+
+}
+
+
+/* =====================================================
+   CREATE GAME
+===================================================== */
+
+function createGame(){
+
+  /*
+    Shuffle the entire database,
+    then take exactly 10.
+  */
+
+  gameQuestions=
+    shuffle(questionBank)
+      .slice(
+        0,
+        QUESTIONS_PER_GAME
+      );
+
+  currentQuestion=0;
+
+  score=0;
+
+  scoreBox.textContent=
+    "⭐ 0";
+
+}
+
+
+/* =====================================================
+   START GAME
+===================================================== */
+
+function startGame(){
+
+  createGame();
+
+  startScreen.style.display=
+    "none";
+
+  resultScreen.style.display=
+    "none";
+
+  quizScreen.style.display=
+    "block";
+
+  showQuestion();
+
+}
+
+
+/* =====================================================
+   SHOW QUESTION
+===================================================== */
+
+function showQuestion(){
+
+  answered=false;
+
+  clearInterval(timerInterval);
+
+  timeLeft=
+    QUESTION_TIME;
+
+  updateTimer();
+
+  timerElement.classList.remove(
+    "warning"
+  );
+
+
+  const q=
+    gameQuestions[
+      currentQuestion
+    ];
+
+
+  progressText.textContent=
+    `QUESTION ${
+      currentQuestion+1
+    } / ${
+      QUESTIONS_PER_GAME
+    }`;
+
+
+  progressBar.style.width=
+    `${
+      (
+        currentQuestion/
+        QUESTIONS_PER_GAME
+      )*100
+    }%`;
+
+
+  questionElement.textContent=
+    q.question;
+
+
+  answersElement.innerHTML="";
+
+  feedback.textContent="";
+
+  feedback.className=
+    "feedback";
+
+  nextButton.style.display=
+    "none";
+
+
+  /*
+    Randomize answers.
+  */
+
+  const shuffledChoices=
+    shuffle(q.choices);
+
+
+  shuffledChoices.forEach(
+    choice=>{
+
+      const button=
+        document.createElement(
+          "button"
+        );
+
+      button.className=
+        "answer";
+
+      button.textContent=
+        choice;
+
+      button.onclick=()=>{
+        selectAnswer(
+          button,
+          choice,
+          q.answer
+        );
+      };
+
+      answersElement.appendChild(
+        button
+      );
+
+    }
+  );
+
+
+  /*
+    Start timer.
+  */
+
+  timerInterval=
+    setInterval(()=>{
+
+      timeLeft--;
+
+      updateTimer();
+
+      if(timeLeft<=0){
+
+        clearInterval(
+          timerInterval
+        );
+
+        timeOut();
+
+      }
+
+    },1000);
+
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function updateTimer(){
+
+  timerElement.textContent=
+    `⏱️ ${timeLeft}`;
+
+  if(timeLeft<=5){
+
+    timerElement.classList.add(
+      "warning"
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   SELECT ANSWER
+===================================================== */
+
+function selectAnswer(
+  button,
+  selected,
+  correct
+){
+
+  if(answered)return;
+
+  answered=true;
+
+  clearInterval(
+    timerInterval
+  );
+
+
+  const buttons=
+    document.querySelectorAll(
+      ".answer"
+    );
+
+
+  buttons.forEach(
+    btn=>{
+      btn.classList.add(
+        "disabled"
+      );
+
+      if(
+        btn.textContent===
+        correct
+      ){
+
+        btn.classList.add(
+          "correct"
+        );
+
+      }
+
+    }
+  );
+
+
+  if(selected===correct){
+
+    button.classList.add(
+      "correct"
+    );
+
+    score++;
+
+    scoreBox.textContent=
+      `⭐ ${score}`;
+
+    feedback.textContent=
+      "✓ CORRECT!";
+
+    feedback.className=
+      "feedback correctText";
+
+  }else{
+
+    button.classList.add(
+      "wrong"
+    );
+
+    feedback.textContent=
+      `✗ WRONG! The answer is ${correct}`;
+
+    feedback.className=
+      "feedback wrongText";
+
+  }
+
+
+  nextButton.style.display=
+    "block";
+
+}
+
+
+/* =====================================================
+   TIME OUT
+===================================================== */
+
+function timeOut(){
+
+  if(answered)return;
+
+  answered=true;
+
+
+  const q=
+    gameQuestions[
+      currentQuestion
+    ];
+
+
+  const buttons=
+    document.querySelectorAll(
+      ".answer"
+    );
+
+
+  buttons.forEach(
+    button=>{
+
+      button.classList.add(
+        "disabled"
+      );
+
+      if(
+        button.textContent===
+        q.answer
+      ){
+
+        button.classList.add(
+          "correct"
+        );
+
+      }
+
+    }
+  );
+
+
+  feedback.textContent=
+    `⏰ TIME! The answer was ${q.answer}`;
+
+  feedback.className=
+    "feedback wrongText";
+
+
+  nextButton.style.display=
+    "block";
+
+}
+
+
+/* =====================================================
+   NEXT QUESTION
+===================================================== */
+
+function nextQuestion(){
+
+  currentQuestion++;
+
+
+  if(
+    currentQuestion>=
+    QUESTIONS_PER_GAME
+  ){
+
+    finishGame();
+
+  }else{
+
+    showQuestion();
+
+  }
+
+}
+
+
+/* =====================================================
+   FINISH GAME
+===================================================== */
+
+function finishGame(){
+
+  clearInterval(
+    timerInterval
+  );
+
+
+  quizScreen.style.display=
+    "none";
+
+  resultScreen.style.display=
+    "block";
+
+
+  resultScore.textContent=
+    `${score} / ${QUESTIONS_PER_GAME}`;
+
+
+  progressBar.style.width=
+    "100%";
+
+
+  let message="";
+
+  if(score===10){
+
+    resultEmoji.textContent=
+      "👑";
+
+    resultTitle.textContent=
+      "CORTIS MASTER!";
+
+    message=
+      "Perfect score! You really know your CORTIS facts.";
+
+  }else if(score>=8){
+
+    resultEmoji.textContent=
+      "🔥";
+
+    resultTitle.textContent=
+      "COER PRO!";
+
+    message=
+      "Amazing! You know CORTIS extremely well.";
+
+  }else if(score>=6){
+
+    resultEmoji.textContent=
+      "🌿";
+
+    resultTitle.textContent=
+      "GREAT JOB!";
+
+    message=
+      "You know your CORTIS facts pretty well!";
+
+  }else if(score>=4){
+
+    resultEmoji.textContent=
+      "🙂";
+
+    resultTitle.textContent=
+      "NOT BAD!";
+
+    message=
+      "You've got the basics. Play again and beat your score!";
+
+  }else{
+
+    resultEmoji.textContent=
+      "💚";
+
+    resultTitle.textContent=
+      "KEEP LEARNING!";
+
+    message=
+      "Time for another round. Your next 10 questions will be different!";
+
+  }
+
+
+  resultMessage.textContent=
+    message;
+
+}
+
+
+/* =====================================================
+   EVENTS
+===================================================== */
+
+startButton.onclick=
+  startGame;
+
+playAgain.onclick=
+  startGame;
+
+nextButton.onclick=
+  nextQuestion;
+
+
+/* =====================================================
+   KEYBOARD SUPPORT
+===================================================== */
+
+document.addEventListener(
+  "keydown",
+  event=>{
+
+    if(event.key==="Enter"){
+
+      if(
+        nextButton.style.display===
+        "block"
+      ){
+
+        nextQuestion();
+
+      }
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+
+</html>
